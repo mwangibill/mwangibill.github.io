@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact - Bill Mwangi</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Montserrat:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    /* General Hero */
+    .hero {
+  background-image: url('assets/hero-cover.webp'); /* path to your hero image */
+  background-size: cover;       /* image covers the section */
+  background-position: center;  /* center the image */
+  background-repeat: no-repeat; /* no tiling */
+  padding: 80px 0;
+  text-align: center;
+  color: #fff;                  /* text visible over image */
+  position: relative;
+}
+    .hero h1 { font-size: 2.5rem; margin-bottom: 15px; }
+    .hero p { font-size: 1.2rem; color: #555; }
+
+    /* Contact Section */
+    .contact-section { display: flex; flex-wrap: wrap; gap: 40px; margin: 60px 0; }
+    .contact-info, .contact-form { flex: 1 1 400px; background: #fff; padding: 40px; border-radius: 12px; box-shadow: 0 5px 25px rgba(0,0,0,0.05); }
+    
+    .contact-info p { margin: 15px 0; font-size: 1rem; }
+    .contact-info a { color: #ff6b00; text-decoration: none; transition: color 0.3s; }
+    .contact-info a:hover { color: #e55b00; }
+
+    .social-icons a { margin-right: 15px; display: inline-block; transition: transform 0.3s; }
+    .social-icons a:hover { transform: scale(1.2); }
+
+    /* Form Styles */
+    form input, form textarea, form select {
+      width: 100%; padding: 12px; margin-bottom: 15px;
+      border-radius: 8px; border: 1px solid #ccc; font-size: 1rem;
+    }
+    form button {
+      background-color: #ff6b00; color: #fff;
+      padding: 12px 25px; border-radius: 8px;
+      font-weight: 600; cursor: pointer;
+      transition: background 0.3s;
+    }
+    form button:hover { background-color: #e55b00; }
+    #form-feedback { margin-top: 15px; color: green; font-weight: 600; }
+
+    /* Map */
+    .map-container { margin-top: 40px; border-radius: 12px; overflow: hidden; box-shadow: 0 5px 20px rgba(0,0,0,0.1); }
+
+    /* Floating WhatsApp */
+    .whatsapp-float {
+      position: fixed; bottom: 30px; right: 30px;
+      z-index: 1000; cursor: pointer;
+    }
+    .whatsapp-float img { width: 60px; height: 60px; }
+
+    /* Animations */
+    .animate-on-scroll { opacity: 0; transform: translateY(30px); transition: all 0.6s ease-out; }
+    .animate-on-scroll.visible { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="container flex">
+      <div class="logo">Bill Mwangi</div>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="case-studies.html">Case Studies</a></li>
+        <li><a href="experience.html">Experience</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <a href="#" class="btn primary" onclick="openModal('cv-modal')">Download CV</a>
+      <div class="menu-toggle">☰</div>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <h1>Contact Me</h1>
+      <p>Let's discuss how I can drive growth for your business.</p>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section class="container contact-section animate-on-scroll">
+    <!-- Contact Info -->
+    <div class="contact-info">
+      <h2>Get In Touch</h2>
+      <p>Email: <a href="mailto:contact@billmwangi.co.ke">contact@billmwangi.co.ke</a></p>
+      <p>Phone: <a href="tel:+254745082898">+254 745 082 898</a></p>
+      <p>LinkedIn: <a href="https://linkedin.com/in/bill-mwangi-a7a80814b" target="_blank">Profile</a></p>
+      <p>Calendly: <a href="https://calendly.com/billmwangi" target="_blank">Book a Call</a></p>
+      <div class="social-icons">
+        <a href="https://wa.me/254745082898" target="_blank"><img src="images/whatsapp.png" alt="WhatsApp"></a>
+        <a href="https://linkedin.com/in/bill-mwangi-a7a80814b" target="_blank"><img src="images/linkedin.png" alt="LinkedIn"></a>
+        <a href="https://instagram.com/yourprofile" target="_blank"><img src="images/instagram.png" alt="Instagram"></a>
+      </div>
+    </div>
+
+    <!-- Contact Form -->
+    <div class="contact-form">
+      <h2>Send Me a Message</h2>
+      <form id="contact-form">
+        <input type="text" name="name" placeholder="Full Name" required>
+        <input type="email" name="email" placeholder="Email Address" required>
+        <input type="tel" name="phone" placeholder="Phone Number">
+        <select name="service" required>
+          <option value="">Select Service</option>
+          <option value="content">Content & Branding</option>
+          <option value="ads">Paid Advertising</option>
+          <option value="strategy">Strategy & Growth</option>
+          <option value="analytics">Analytics & Optimization</option>
+          <option value="ai">AI & Automation</option>
+        </select>
+        <textarea name="message" placeholder="Your Message" required></textarea>
+        <button type="submit" class="btn primary">Send Message</button>
+      </form>
+      <div id="form-feedback" style="display:none;"></div>
+    </div>
+  </section>
+
+  <!-- Map -->
+  <div class="container map-container animate-on-scroll">
+    <iframe src="https://www.google.com/maps/embed?pb=YOUR_GOOGLE_MAPS_EMBED_CODE" width="100%" height="300" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+  </div>
+
+  <!-- Floating WhatsApp -->
+  <a href="https://wa.me/254745082898" target="_blank" class="whatsapp-float">
+    <img src="images/whatsapp.png" alt="Chat on WhatsApp">
+  </a>
+
+  <footer>
+    <div class="container">
+      <p>Driving growth through data-driven digital marketing strategies.</p>
+      <ul class="quick-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="case-studies.html">Case Studies</a></li>
+        <li><a href="experience.html">Experience</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <div class="contact-details">
+        <p>Email: <a href="mailto:contact@billmwangi.co.ke">contact@billmwangi.co.ke</a></p>
+        <p>Phone: +254 745 082 898</p>
+        <p>Location: Nairobi, Kenya</p>
+      </div>
+      <a href="https://linkedin.com/in/bill-mwangi-a7a80814b" target="_blank">LinkedIn</a>
+      <ul class="legal">
+        <li>Privacy Policy</li>
+        <li>Terms of Service</li>
+      </ul>
+      <p>&copy; 2026 Bill Mwangi</p>
+    </div>
+  </footer>
+
+  <div id="cv-modal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('cv-modal')">×</span>
+      <h2>Download CV</h2>
+      <p>Click to download the PDF CV.</p>
+      <a href="cv.pdf" class="btn primary" download>Download</a>
+    </div>
+  </div>
+
+  <script src="js/script.js"></script>
+  <script>
+    // Contact Form Feedback
+    document.getElementById('contact-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      document.getElementById('form-feedback').style.display = 'block';
+      document.getElementById('form-feedback').innerText = 'Thank you! Your message has been sent.';
+      this.reset();
+    });
+
+    // Animate on scroll
+    const scrollElements = document.querySelectorAll('.animate-on-scroll');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.2 });
+    scrollElements.forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
